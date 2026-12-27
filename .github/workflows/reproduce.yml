@@ -1,0 +1,23 @@
+# Пересчитывает числа и рисунки из data/runs и падает, если они разошлись с опубликованными.
+name: reproduce
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  recompute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - run: bun install --frozen-lockfile
+        working-directory: analysis
+      - run: bun run all && bun run readme
+        working-directory: analysis
+      # PNG зависят от шрифтов машины, поэтому сравниваются только числа и SVG
+      - run: git diff --exit-code --stat -- analysis/out 'figures/*.svg'

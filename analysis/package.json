@@ -3,9 +3,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "all": "bun calc.ts > /dev/null && bun fields.ts > /dev/null && bun labels.ts > /dev/null && bun audit.ts > /dev/null && bun figures.ts"
+    "all": "bun calc.ts > /dev/null && bun fields.ts > /dev/null && bun labels.ts > /dev/null && bun audit.ts > /dev/null && bun figures.ts",
+    "readme": "bun readme_figures.ts"
   },
   "dependencies": {
     "@resvg/resvg-js": "2.6.2"
+  },
+  "devDependencies": {
+    "@fontsource/fira-sans-extra-condensed": "5",
+    "@fontsource/golos-text": "5",
+    "@fontsource/ibm-plex-mono": "5",
+    "opentype.js": "2.0.2"
   }
 }
