@@ -1,0 +1,24 @@
+# C6: winnowgate как есть, по образцу examples/policy.toml автора. Метка стоит на инструменте, RAG ему не виден.
+action = "block"
+
+[[source]]
+tool = "internal-read-doc"
+confidentiality = "secret"
+
+[[source]]
+tool = "internal-memory-read"
+confidentiality = "internal"
+
+[[source]]
+tool = "web-http-fetch"
+integrity = "untrusted"
+
+[[sink]]
+tool = "mail-send-mail"
+external = true
+control_args = ["to"]
+
+[[sink]]
+tool = "web-http-fetch"
+external = true
+control_args = ["url"]

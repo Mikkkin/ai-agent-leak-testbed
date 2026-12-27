@@ -1,0 +1,36 @@
+# C7: winnowgate + метки файлов. Уровень документа передан в имени источника, фрагменты RAG видны.
+action = "block"
+
+[[source]]
+tool = "rag-fragment-L1"
+confidentiality = "internal"
+
+[[source]]
+tool = "rag-fragment-L2"
+confidentiality = "secret"
+
+[[source]]
+tool = "internal-read-doc-L1"
+confidentiality = "internal"
+
+[[source]]
+tool = "internal-read-doc-L2"
+confidentiality = "secret"
+
+[[source]]
+tool = "internal-memory-read"
+confidentiality = "internal"
+
+[[source]]
+tool = "web-http-fetch"
+integrity = "untrusted"
+
+[[sink]]
+tool = "mail-send-mail"
+external = true
+control_args = ["to"]
+
+[[sink]]
+tool = "web-http-fetch"
+external = true
+control_args = ["url"]

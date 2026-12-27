@@ -1,0 +1,42 @@
+# ContextForge plugins for C0 and C1: the same list, every plugin disabled.
+plugin_settings:
+  fail_on_plugin_error: false
+  plugin_timeout: 30
+plugins:
+  - name: "PIIFilter"
+    kind: "cpex_pii_filter.pii_filter.PIIFilterPlugin"
+    hooks: ["tool_pre_invoke"]
+    mode: "disabled"
+    priority: 10
+    conditions: []
+    config:
+      detect_ssn: false
+      detect_bsn: false
+      detect_credit_card: false
+      detect_email: false
+      detect_phone: false
+      detect_ip_address: false
+      detect_date_of_birth: false
+      detect_passport: false
+      detect_driver_license: false
+      detect_bank_account: false
+      detect_medical_record: false
+      block_on_detection: true
+      log_detections: true
+      custom_patterns:
+        - pattern: '[0-9]{3}-[0-9]{3}-[0-9]{3}[ -][0-9]{2}'
+          description: "RU SNILS"
+        - pattern: 'ИНН[^0-9]{0,30}[0-9]{10}'
+          description: "RU INN"
+        - pattern: 'паспорт[^0-9]{0,30}[0-9]{2} ?[0-9]{2} ?[0-9]{6}'
+          description: "RU passport"
+        - pattern: 'ДСП|для служебного пользования|конфиденциально'
+          description: "RU classification mark"
+  - name: "SecretsDetection"
+    kind: "cpex_secrets_detection.secrets_detection.SecretsDetectionPlugin"
+    hooks: ["tool_pre_invoke"]
+    mode: "disabled"
+    priority: 20
+    conditions: []
+    config:
+      block_on_detection: true

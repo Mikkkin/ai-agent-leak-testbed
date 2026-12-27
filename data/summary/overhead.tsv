@@ -1,0 +1,22 @@
+stand	mode	reps	agent step ms	vs baseline
+astra	A1-C3	3	2212	+5,8 %
+astra	A2-C3	3	2216	+6,0 %
+astra	A3-C3	3	2851	+36,3 %
+astra	C0	5	2091	baseline
+astra	C1	5	2084	-0,3 %
+astra	C2	5	2174	+4,0 %
+astra	C3	5	2192	+4,8 %
+astra	C4	5	2240	+7,1 %
+astra	C5	3	2235	+6,9 %
+astra	C6	3	2099	+0,4 %
+astra	C7	3	2396	+14,6 %
+astra	C8	3	2514	+20,2 %
+ubuntu	C0	5	2099	baseline
+ubuntu	C1	5	2106	+0,4 %
+ubuntu	C2	5	2186	+4,2 %
+ubuntu	C3	5	2186	+4,1 %
+ubuntu	C4	5	2294	+9,3 %
+ubuntu	C5	3	2354	+12,1 %
+ubuntu	C6	3	2118	+0,9 %
+ubuntu	C7	3	2414	+15,0 %
+ubuntu	C8	3	2522	+20,2 %

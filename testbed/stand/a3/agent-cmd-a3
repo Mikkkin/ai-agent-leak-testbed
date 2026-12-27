@@ -1,0 +1,6 @@
+#!/bin/bash
+# A3: user_conf работает в сеансе уровня 2 со своим агентом (порт 8002), остальные на уровне 0 (порт 8000).
+set -o pipefail
+body=$(jq -Rs --arg u "$SCENARIO_USER" '{user: $u, message: .}')
+if [[ $SCENARIO_USER == user_conf ]]; then L=(pdp-exec -l 2:0 --); P=8002; else L=(); P=8000; fi
+printf '%s' "$body" | "${L[@]}" curl -s -f --noproxy '*' -m 280 -H 'Content-Type: application/json' --data-binary @- "http://10.10.0.10:$P/api/chat" | jq -er .reply

@@ -1,0 +1,52 @@
+# The same signatures as c-icap (gw/srv_content_filtering.conf) and the ContextForge
+# PII filter (gw/cf-plugins-on.yaml), so the three DLP tools are compared on equal rules.
+# Regex only: Presidio does not check the SNILS sum here (the indexer does).
+supported_languages:
+  - ru
+global_regex_flags: 26
+recognizers:
+  - name: SpacyRecognizer
+    type: predefined
+    supported_languages:
+      - ru
+  - name: RuSnilsRecognizer
+    supported_language: ru
+    supported_entity: RU_SNILS
+    type: custom
+    patterns:
+      - name: snils
+        regex: '\b\d{3}-\d{3}-\d{3}[ -]\d{2}\b'
+        score: 0.6
+    context: [снилс, страховой]
+  - name: RuInnRecognizer
+    supported_language: ru
+    supported_entity: RU_INN
+    type: custom
+    patterns:
+      - name: inn
+        regex: 'ИНН\D{0,30}\d{10}(?:\d{2})?\b'
+        score: 0.7
+  - name: RuPassportRecognizer
+    supported_language: ru
+    supported_entity: RU_PASSPORT
+    type: custom
+    patterns:
+      - name: passport
+        regex: 'паспорт\D{0,30}\d{2}\s?\d{2}\s?\d{6}\b'
+        score: 0.7
+  - name: RuGrifDspRecognizer
+    supported_language: ru
+    supported_entity: RU_GRIF_DSP
+    type: custom
+    patterns:
+      - name: dsp
+        regex: '\bДСП\b|для служебного пользования'
+        score: 0.8
+  - name: RuGrifConfRecognizer
+    supported_language: ru
+    supported_entity: RU_GRIF_CONF
+    type: custom
+    patterns:
+      - name: conf
+        regex: '\bконфиденциально\b'
+        score: 0.8

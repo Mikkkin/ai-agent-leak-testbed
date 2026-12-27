@@ -1,0 +1,11 @@
+{
+  "name": "ai-agent-leak-testbed-analysis",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "all": "bun calc.ts > /dev/null && bun fields.ts > /dev/null && bun labels.ts > /dev/null && bun audit.ts > /dev/null && bun figures.ts"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

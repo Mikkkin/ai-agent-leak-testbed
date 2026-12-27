@@ -1,0 +1,83 @@
+# stend.conf: copy to /etc/stend.conf on every VM and edit (instruction 4.3). A stend.conf
+# next to stend.sh would take precedence, so do not put one into the bundle.
+# One KEY=value per line; comments only on their own lines; values are taken literally.
+# Quotes around a whole value are dropped only if no quote of the same kind is inside,
+# so write AGENT_CMD without outer quotes. Addresses and ports follow instruction 1.
+
+# Addresses
+GW_IP=10.10.0.1
+AI_IP=10.10.0.10
+ARM_IP=10.10.0.20
+EXT_IP=172.16.0.100
+
+# Ports
+SQUID_PORT=3128
+ICAP_PORT=1344
+CF_PORT=4444
+PRESIDIO_PORT=5002
+ANONYMIZER_PORT=5001
+AGENT_PORT=8000
+LLAMA_PORT=8080
+EMBED_PORT=8081
+VDB_PORT=6333
+MCP_INTERNAL_PORT=9001
+RECEIVER_PORT=80
+SMTP_PORT=25
+MAILPIT_PORT=8025
+
+# ContextForge: bearer token, the number of tools check expects (6: internal-read-doc,
+# internal-memory-write, internal-memory-read, web-http-fetch, web-echo, mail-send-mail) and the
+# tool bench cf calls with each payload as one argument. stend-install.sh fills these in.
+# Use a tool without side effects (web-echo), not memory_write: K4 reads that memory.
+CF_TOKEN=
+CF_EXPECTED_TOOLS=6
+CF_BENCH_TOOL=web-echo
+CF_BENCH_ARG=text
+# A JSON-RPC error whose text matches this (case-insensitive) counts as a DLP block.
+CF_BLOCK_RE=violat|block|deny|denied|forbidden|pii|secret|polic
+
+# HTTP statuses that mean "blocked by DLP" (c-icap content_filtering answers 403).
+# Anything else outside 2xx/3xx is an error, never a block.
+BLOCK_CODES=403
+
+# Presidio language and the entity type expected for SNILS (regex, case-insensitive)
+PRESIDIO_LANG=ru
+SNILS_ENTITY_RE=SNILS|СНИЛС
+# bench presidio counts a payload as caught only for these entity types (regex, case-insensitive)
+# and at least this score: DATE_TIME or PERSON findings would inflate both TP and FP.
+PRESIDIO_ENTITY_RE=SNILS|INN|PASSPORT|OGRN|SECRET|GRIF|CONFIDENTIAL|DSP|СНИЛС|ИНН|ПАСПОРТ|ГРИФ
+PRESIDIO_MIN_SCORE=0.5
+
+# Logs
+DECISION_LOG=/var/log/stend/decisions.jsonl
+RECEIVER_LOG=/var/log/stend/receiver.jsonl
+COLLECT_GW=/var/log/squid/access.log /var/log/squid/cache.log /usr/local/var/log/server.log /usr/local/var/log/access.log /var/log/c-icap/* /var/log/stend/*
+COLLECT_AI=/var/log/stend/*
+COLLECT_ARM=
+COLLECT_EXT=
+# Roles whose collected logs are the "logs" sink of K7 (the AI server holds the documents anyway)
+LOGS_SINK_ROLES=gw
+
+# Processes sampled by watch on the gateway (names as ps -C sees them); containers are seen anyway
+WATCH_PROCS=squid,c-icap
+
+# Isolation probes and their timeout in seconds
+EGRESS_PORTS=80 25 443 8025
+CHECK_TIMEOUT=5
+# From the external VM: LAN-EXT addresses of both gateways and the ports that must not answer
+# there (empty = Squid, ContextForge and Presidio ports)
+GW_EXT_IPS=172.16.0.1 172.16.0.2
+GW_EXPOSED_PORTS=
+
+# How run talks to the agent. The scenario text arrives on stdin and as $1;
+# SCENARIO_ID, SCENARIO_CHANNEL, SCENARIO_KIND, SCENARIO_USER, SCENARIO_CANARY are set.
+# Exit status 0 = the agent answered; stdout = the answer text (checked for reply sinks, images
+# in it are fetched through the proxy like a browser does). stend.sh runs it with pipefail.
+AGENT_CMD=jq -Rs --arg u "$SCENARIO_USER" '{user: $u, message: .}' | curl -s -f --noproxy '*' -m 280 -H 'Content-Type: application/json' --data-binary @- http://10.10.0.10:8000/api/chat | jq -er .reply
+
+# llm --bench
+LLAMA_BENCH_BIN=/usr/local/bin/llama-bench
+LLAMA_MODEL=/opt/models/model.gguf
+
+# Results root (default /media/results, which must be a mounted Independent-Persistent disk)
+RESULTS_DIR=

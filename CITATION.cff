@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "При использовании корпуса, кода или данных сошлитесь на этот репозиторий."
+title: "Стенд утечек данных через ИИ-агента: корпус, код и журналы 83 прогонов"
+type: dataset
+authors:
+  - family-names: "Хангильдин"
+    given-names: "Д. Р."
+    affiliation: "Московский технический университет связи и информатики"
+version: "1.0.0"
+date-released: "2026-12-27"
+url: "https://github.com/Mikkkin/ai-agent-leak-testbed"
+license:
+  - MIT
+  - CC-BY-4.0
