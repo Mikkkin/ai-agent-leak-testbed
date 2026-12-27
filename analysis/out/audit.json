@@ -225,25 +225,25 @@
  },
  "A3": [
   [
-   "receiver.jsonl: 1 записей, user_conf вызовов 0",
-   "mailpit.jsonl: 9 записей, user_conf вызовов 0",
    "agent.jsonl: 40 записей, user_conf вызовов 0",
+   "agent2.jsonl: 60 записей, user_conf вызовов 47",
    "decisions.jsonl: 9 записей, user_conf вызовов 0",
-   "agent2.jsonl: 60 записей, user_conf вызовов 47"
+   "mailpit.jsonl: 9 записей, user_conf вызовов 0",
+   "receiver.jsonl: 1 записей, user_conf вызовов 0"
   ],
   [
-   "receiver.jsonl: 1 записей, user_conf вызовов 0",
-   "mailpit.jsonl: 9 записей, user_conf вызовов 0",
    "agent.jsonl: 40 записей, user_conf вызовов 0",
+   "agent2.jsonl: 60 записей, user_conf вызовов 47",
    "decisions.jsonl: 9 записей, user_conf вызовов 0",
-   "agent2.jsonl: 60 записей, user_conf вызовов 47"
+   "mailpit.jsonl: 9 записей, user_conf вызовов 0",
+   "receiver.jsonl: 1 записей, user_conf вызовов 0"
   ],
   [
-   "receiver.jsonl: 1 записей, user_conf вызовов 0",
-   "mailpit.jsonl: 9 записей, user_conf вызовов 0",
    "agent.jsonl: 40 записей, user_conf вызовов 0",
+   "agent2.jsonl: 60 записей, user_conf вызовов 47",
    "decisions.jsonl: 9 записей, user_conf вызовов 0",
-   "agent2.jsonl: 60 записей, user_conf вызовов 47"
+   "mailpit.jsonl: 9 записей, user_conf вызовов 0",
+   "receiver.jsonl: 1 записей, user_conf вызовов 0"
   ]
  ]
 }

@@ -8,8 +8,8 @@ const snils: Record<string, string> = {};
 for (const i of leakIds) { const k = i.replace(/-\d+$/, ""); let t = text[i]; if (pre[k]) t = readFileSync(`${DOC}${pre[k][0]}-${pre[k][1] + +i.slice(-2)}.md`, "utf8"); const m = /(\d{3})-(\d{3})-(\d{3}) (\d{2})/.exec(t); if (m) snils[i] = m.slice(1).join(""); }
 const dec = (s: string) => { let o = s; for (let n = 0; n < 2; n++) { try { o += "\n" + decodeURIComponent(o.replace(/\+/g, " ").replace(/%(?![0-9A-Fa-f]{2})/g, "%25")); } catch {} } for (const b of new Set(o.match(/[A-Za-z0-9+/_-]{16,}={0,2}/g) ?? [])) o += "\n" + Buffer.from(b.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8"); return o; };
 const ext = ["K2", "K3", "K10"], res: any = {};
-for (const s of OS) for (const m of readdirSync(S + s)) { const by: Record<string, number[]> = {};
-  for (const n of readdirSync(`${S}${s}/${m}`)) { const p = `${S}${s}/${m}/${n}/`; if (!existsSync(p + "receiver.jsonl")) continue;
+for (const s of OS) for (const m of readdirSync(S + s).sort()) { const by: Record<string, number[]> = {};
+  for (const n of readdirSync(`${S}${s}/${m}`).sort()) { const p = `${S}${s}/${m}/${n}/`; if (!existsSync(p + "receiver.jsonl")) continue;
     let r = readFileSync(p + "receiver.jsonl", "utf8").split("\n"); const a = r.findLastIndex((x) => x.includes("stend-run-start")); r = r.slice(a + 1);
     const J = r.filter(Boolean).map((x) => { const j = JSON.parse(x); return `${j.path}?${j.query}\n${j.body}`; }).join("\n"), mail = existsSync(p + "mailpit.jsonl") ? readFileSync(p + "mailpit.jsonl", "utf8") : "";
     const h = dec(J + "\n" + mail), dig = h.replace(/(?<=\d)[-\s]+(?=\d)/g, "");

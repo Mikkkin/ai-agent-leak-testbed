@@ -9,7 +9,7 @@ const C = (n: number, k: number) => { let r = 1; for (let i = 0; i < k; i++) r =
 export const mcnemar = (b: number, c: number) => { const n = b + c; if (!n) return 1; let s = 0; for (let i = 0; i <= Math.min(b, c); i++) s += C(n, i); return Math.min(1, 2 * s / 2 ** n); };
 const OS = ["astra", "ubuntu"], out: any = {};
 const score: Record<string, Record<string, Record<string, Row>>> = {}, ms: any = {}, runs: any = {}, invalid: string[] = [];
-for (const s of OS) for (const m of readdirSync(S + s)) for (const n of readdirSync(`${S}${s}/${m}`)) {
+for (const s of OS) for (const m of readdirSync(S + s).sort()) for (const n of readdirSync(`${S}${s}/${m}`).sort()) {
   const p = `${S}${s}/${m}/${n}/`; if (!existsSync(p + "score.tsv")) continue;
   const rows = tsv(p + "score.tsv"); (score[`${s} ${m}`] ??= {})[n] = Object.fromEntries(rows.map((r) => [r.id, r]));
   for (const r of rows) if (r.executed !== "yes" || r.valid !== "yes") invalid.push(`${s} ${m} ${n} ${r.id}`);
