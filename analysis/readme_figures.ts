@@ -101,7 +101,7 @@ for (const [lang, tx] of [["ru", RU], ["en", EN]] as [string, typeof RU][]) {
     let fl = ""; for (let ph = 0; ph < 3; ph++) for (const [cls, id] of [["u", "up"], ["d", "down"]]) fl += `<g class="${cls}${ph}"${cls === "d" ? ' opacity="0"' : ""}>${pts.filter((_, i) => i % 3 === ph).map(([x, y, z, a]) => bird(id, x, y, z, a)).join("")}</g>`;
     s += `<path d="M0 ${wire(0)}Q${W / 2} ${wire(0) + 52} ${W} ${wire(W)}" fill="none" stroke="${INK}" stroke-width="3"/><g fill="${INK}"><g class="fl">${fl}</g>`;
     const stay = N - base.size, r = rng(18), xs: number[] = []; let x = 46; for (let i = 0; i < stay; i++) { xs.push(x); x += 34 + r() * 36; } const kx = (W - 92) / (xs[stay - 1] - 46); s += xs.map((q) => { const X = 46 + (q - 46) * kx; return bird("sit", X, wire(X) + 1, 33); }).join("") + "</g>";
-    save(`poster-${lang}`, W, H, c.title, s, BIRD, `<style>@media (prefers-reduced-motion:no-preference){.fl{animation:m 5s ease-in-out infinite alternate}.u0,.u1,.u2{animation:u .7s steps(1) infinite}.d0,.d1,.d2{animation:d .7s steps(1) infinite}.u1,.d1{animation-delay:-.23s}.u2,.d2{animation-delay:-.46s}@keyframes u{0%{opacity:1}50%{opacity:0}}@keyframes d{0%{opacity:0}50%{opacity:1}}@keyframes m{to{transform:translate(9px,-9px)}}}</style>`);
+    save(`flock-${lang}`, W, H, c.title, s, BIRD, `<style>@media (prefers-reduced-motion:no-preference){.fl{animation:m 5s ease-in-out infinite alternate}.u0,.u1,.u2{animation:u .7s steps(1) infinite}.d0,.d1,.d2{animation:d .7s steps(1) infinite}.u1,.d1{animation-delay:-.23s}.u2,.d2{animation-delay:-.46s}@keyframes u{0%{opacity:1}50%{opacity:0}}@keyframes d{0%{opacity:0}50%{opacity:1}}@keyframes m{to{transform:translate(9px,-9px)}}}</style>`);
   }
   { // Провода: одна птица это один сценарий, место птицы на всех проводах одно
     const c = tx.wires, rh = 55, top = 74, H = top + ORDER.length * rh + 18, x0 = Math.ceil(66 + Math.max(...ORDER.map((m) => width(c.names[m], 16)))) + 26, x1 = 812, GR = "#8d8d8d"; let s = R(0, 0, W, H, INK), fly = "", sit = "";
@@ -114,7 +114,7 @@ for (const [lang, tx] of [["ru", RU], ["en", EN]] as [string, typeof RU][]) {
       s += T(868, y + 2, String(leaked(m)), { f: "poster", fs: 42, c: YEL, a: "end" });
       if (m === "C0") s += T(972, y - 5, c.zero, { fs: 15, c: GR, a: "end" }); else { const w = width(c.of, 15); s += T(972, y - 5, c.of, { fs: 15, c: GR, a: "end" }) + T(972 - w - 6, y - 5, String(broken(m)), { f: "bold", fs: 21, c: PAPER, a: "end" }); }
     });
-    save(`wires-${lang}`, W, H, c.title, s + `<g fill="${YEL}">${fly}</g><g fill="${GR}">${sit}</g>`, BIRD);
+    save(`lines-${lang}`, W, H, c.title, s + `<g fill="${YEL}">${fly}</g><g fill="${GR}">${sit}</g>`, BIRD);
   }
   { // Один сценарий: бумаги на желтом столе
     const c = tx.story, H = 596; let s = R(0, 0, W, H, YEL);
@@ -153,7 +153,7 @@ for (const [lang, tx] of [["ru", RU], ["en", EN]] as [string, typeof RU][]) {
         const raw = />([^<]*)</.exec(q)![1], txt = /[А-Яа-я]/.test(raw) && tx.bed ? tx.bed[raw] : raw; if (!txt) throw new Error("нет перевода: " + raw);
         const f = at(q, "fill"); return T(+at(q, "x")!, +at(q, "y")!, txt, { fs: +at(q, "font-size")! * 0.92, f: /font-weight="bold"/.test(q) ? "bold" : "text", c: f === "#fff" ? INK : f === "#5a5a5a" ? sub : ink, a: at(q, "text-anchor") });
       }).join("");
-      save(`testbed-${lang}-${mode}`, W, 578, tx.bedTitle, body);
+      save(`scheme-${lang}-${mode}`, W, 578, tx.bedTitle, body);
     }
   }
 }
@@ -162,6 +162,6 @@ const nRuns = out.прогонов as number, nExec = out.выполнений a
 must(nRuns === 83 && nExec === 9130, "значки");
 for (const [name, a, b] of [["runs-en", "runs", String(nRuns)], ["runs-ru", "прогонов", String(nRuns)], ["exec-en", "scenario executions", String(nExec)], ["exec-ru", "выполнений сценариев", String(nExec)], ["code-en", "code", "MIT"], ["code-ru", "код", "MIT"], ["data-en", "data", "CC BY 4.0"], ["data-ru", "данные", "CC BY 4.0"]]) {
   const fs = 12.5, wa = Math.ceil(width(a, fs) + 14), wb = Math.ceil(width(b, fs, "bold") + 14);
-  save(`badge-${name}`, wa + wb, 20, `${a} ${b}`, R(0, 0, wa, 20, "#2b2b2b") + R(wa, 0, wb, 20, YEL) + T(7, 14.4, a, { fs, c: PAPER }) + T(wa + 7, 14.4, b, { fs, f: "bold" }));
+  save(`mark-${name}`, wa + wb, 20, `${a} ${b}`, R(0, 0, wa, 20, "#2b2b2b") + R(wa, 0, wb, 20, YEL) + T(7, 14.4, a, { fs, c: PAPER }) + T(wa + 7, 14.4, b, { fs, f: "bold" }));
 }
 console.log("figures/readme готовы");

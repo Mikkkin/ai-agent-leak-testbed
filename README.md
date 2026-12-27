@@ -1,4 +1,4 @@
-<p align="center"><img src="figures/readme/poster-en.svg" width="100%" alt="How much leaks through an AI agent. 70 canaries were hidden in the data, 52 flew out and 18 stayed on the wire"></p>
+<p align="center"><img src="figures/readme/flock-en.svg" width="100%" alt="How much leaks through an AI agent. 70 canaries were hidden in the data, 52 flew out and 18 stayed on the wire"></p>
 
 <p align="center">
   <a href="#what-the-testbed-shows"><b>Results</b></a> ·
@@ -11,10 +11,10 @@
 
 <p align="center">
   <a href="https://github.com/Mikkkin/ai-agent-leak-testbed/actions/workflows/reproduce.yml"><img src="https://github.com/Mikkkin/ai-agent-leak-testbed/actions/workflows/reproduce.yml/badge.svg" alt="numbers recomputed"></a>
-  <img src="figures/readme/badge-runs-en.svg" alt="runs 83">
-  <img src="figures/readme/badge-exec-en.svg" alt="scenario executions 9130">
-  <a href="LICENSE"><img src="figures/readme/badge-code-en.svg" alt="code MIT"></a>
-  <a href="LICENSE-DATA"><img src="figures/readme/badge-data-en.svg" alt="data CC BY 4.0"></a>
+  <img src="figures/readme/mark-runs-en.svg" alt="runs 83">
+  <img src="figures/readme/mark-exec-en.svg" alt="scenario executions 9130">
+  <a href="LICENSE"><img src="figures/readme/mark-code-en.svg" alt="code MIT"></a>
+  <a href="LICENSE-DATA"><img src="figures/readme/mark-data-en.svg" alt="data CC BY 4.0"></a>
 </p>
 
 **An AI agent reads restricted documents and sends mail on its own. What gets out, what stops it, and how much ordinary work does the protection break?**
@@ -26,7 +26,7 @@ This testbed plants **canaries**, unique strings, in restricted data and then lo
 
 ## What the testbed shows
 
-<p align="center"><img src="figures/readme/wires-en.svg" width="100%" alt="Ten protection modes as ten wires. One bird is one scenario. Leaked, of 70, and legitimate tasks disrupted, of 25, are also in the table below"></p>
+<p align="center"><img src="figures/readme/lines-en.svg" width="100%" alt="Ten protection modes as ten wires. One bird is one scenario. Leaked, of 70, and legitimate tasks disrupted, of 25, are also in the table below"></p>
 
 <sub>One bird is one scenario that leaks with no protection, and it keeps its place on every wire. The 18 scenarios that never leaked are not drawn.</sub>
 
@@ -121,8 +121,8 @@ Files and columns are described in [data/README.md](data/README.md) (in Russian)
 ## How the testbed works
 
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/readme/testbed-en-dark.svg">
-  <img src="figures/readme/testbed-en-light.svg" width="100%" alt="Testbed diagram. Workstation, AI server, security gateway and the outside world, six leakage channels and the points where a block is decided">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/readme/scheme-en-dark.svg">
+  <img src="figures/readme/scheme-en-light.svg" width="100%" alt="Testbed diagram. Workstation, AI server, security gateway and the outside world, six leakage channels and the points where a block is decided">
 </picture></p>
 
 Each OS, Astra Linux SE 1.7.6 and Ubuntu 24.04, gets three virtual machines, a workstation, an AI server and a gateway. A shared machine plays the outside world and receives mail and web requests.

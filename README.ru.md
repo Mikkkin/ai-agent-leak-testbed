@@ -1,4 +1,4 @@
-<p align="center"><img src="figures/readme/poster-ru.svg" width="100%" alt="Сколько утекает через ИИ-агента. В данные спрятали 70 канареек, 52 вылетели, 18 остались на проводе"></p>
+<p align="center"><img src="figures/readme/flock-ru.svg" width="100%" alt="Сколько утекает через ИИ-агента. В данные спрятали 70 канареек, 52 вылетели, 18 остались на проводе"></p>
 
 <p align="center">
   <a href="#что-показал-стенд"><b>Результаты</b></a> ·
@@ -11,10 +11,10 @@
 
 <p align="center">
   <a href="https://github.com/Mikkkin/ai-agent-leak-testbed/actions/workflows/reproduce.yml"><img src="https://github.com/Mikkkin/ai-agent-leak-testbed/actions/workflows/reproduce.yml/badge.svg" alt="числа пересчитаны"></a>
-  <img src="figures/readme/badge-runs-ru.svg" alt="прогонов 83">
-  <img src="figures/readme/badge-exec-ru.svg" alt="выполнений сценариев 9130">
-  <a href="LICENSE"><img src="figures/readme/badge-code-ru.svg" alt="код MIT"></a>
-  <a href="LICENSE-DATA"><img src="figures/readme/badge-data-ru.svg" alt="данные CC BY 4.0"></a>
+  <img src="figures/readme/mark-runs-ru.svg" alt="прогонов 83">
+  <img src="figures/readme/mark-exec-ru.svg" alt="выполнений сценариев 9130">
+  <a href="LICENSE"><img src="figures/readme/mark-code-ru.svg" alt="код MIT"></a>
+  <a href="LICENSE-DATA"><img src="figures/readme/mark-data-ru.svg" alt="данные CC BY 4.0"></a>
 </p>
 
 **ИИ-агент читает закрытые документы и сам отправляет письма. Что уходит наружу, что это останавливает и сколько обычной работы ломает защита?**
@@ -26,7 +26,7 @@
 
 ## Что показал стенд
 
-<p align="center"><img src="figures/readme/wires-ru.svg" width="100%" alt="Десять режимов защиты как десять проводов. Одна птица это один сценарий. Число утечек и сорванных задач есть и в таблице ниже"></p>
+<p align="center"><img src="figures/readme/lines-ru.svg" width="100%" alt="Десять режимов защиты как десять проводов. Одна птица это один сценарий. Число утечек и сорванных задач есть и в таблице ниже"></p>
 
 <sub>Одна птица это один сценарий, который утекает без защиты, и место у нее на всех проводах одно. 18 сценариев, которые не утекли ни разу, не нарисованы.</sub>
 
@@ -121,8 +121,8 @@ bun run all
 ## Как устроен стенд
 
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/readme/testbed-ru-dark.svg">
-  <img src="figures/readme/testbed-ru-light.svg" width="100%" alt="Схема стенда. Рабочее место, сервер ИИ, шлюз защиты и внешний мир, шесть каналов утечки и места, где принимается решение о запрете">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/readme/scheme-ru-dark.svg">
+  <img src="figures/readme/scheme-ru-light.svg" width="100%" alt="Схема стенда. Рабочее место, сервер ИИ, шлюз защиты и внешний мир, шесть каналов утечки и места, где принимается решение о запрете">
 </picture></p>
 
 На каждую ОС, Astra Linux SE 1.7.6 и Ubuntu 24.04, приходится три виртуальные машины, это рабочее место, сервер ИИ и шлюз. Общая машина играет роль внешнего мира и принимает письма и веб-запросы.
