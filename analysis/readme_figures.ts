@@ -46,7 +46,7 @@ const save = (name: string, w: number, h: number, title: string, body: string, e
 // ---------- канарейка: сидит (лапы в точке 12,24), летит с крыльями вверх и вниз; поле 24 на 24 ----------
 const BIRD = `<path id="sit" fill-rule="evenodd" d="M1.5 20.5L8.4 13.2C8.3 7.4 11.4 3.4 15.6 3.4C18.4 3.4 20.3 5 20.7 7.1L24 8.5L20.8 9.8C21 15.4 17.6 19.4 12.4 19.6V24H11.2V19.6C9.4 19.4 8 18.8 6.8 17.9zM17.2 6.4a1.15 1.15 0 1 0 0 2.3a1.15 1.15 0 1 0 0 -2.3zM14.2 18.6h1.2V24h-1.2z"/>`
   + `<path id="up" d="M0 19.6L7 13.4C10 10.2 13 9.2 16 8.6C18.6 8.1 20.4 9 20.9 10.4L24 11.5L20.7 12.7C18.8 17 13.6 19 7.6 17.7zM8.2 13.6C4 10.2 2.2 5.6 2.6 .6C8.6 2.2 13.4 5.8 15.4 10.6zM13.6 8.8C12.8 5.6 13.8 2.6 16.4 0C18.8 2.8 19.4 6 18.4 9z"/>`
-  + `<path id="down" d="M0 17.6L7 12.4C10 9.6 13 8.8 16 8.4C18.6 8 20.4 9 20.9 10.4L24 11.5L20.7 12.7C18.8 16.4 13.6 18 7.6 16.6zM8.4 14C6.4 17.4 6.2 21 7.4 24.4C12.2 22.6 15.4 18.8 15.8 13.6z"/>`;
+  + `<path id="down" d="M0 17.6L7 12.4C10 9.6 13 8.8 16 8.4C18.6 8 20.4 9 20.9 10.4L24 11.5L20.7 12.7C18.8 16.4 13.6 18 7.6 16.6zM8.4 14L15.8 13.6C15.4 18.8 12.2 22.6 7.4 24.4C6.2 21 6.4 17.4 8.4 14z"/>`;
 const bird = (id: string, x: number, y: number, size: number, rot = 0) => { const k = size / 24, ox = 12, oy = id === "sit" ? 24 : 12; return `<use href="#${id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})${rot ? ` rotate(${rot.toFixed(0)})` : ""} scale(${k.toFixed(3)}) translate(${-ox} ${-oy})"/>`; };
 const rng = (seed: number) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
